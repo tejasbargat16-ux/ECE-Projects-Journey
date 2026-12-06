@@ -1,9 +1,9 @@
 # ECE Projects Journey
 
-A hands-on journey through Electronics and Communication Engineering projects, from basic Arduino circuits to advanced IoT and embedded systems. Every project is simulated on Wokwi or Tinkercad, documented, and tracked in this repository.
+A hands-on journey through Electronics and Communication Engineering projects, from basic Arduino circuits to advanced IoT and embedded systems. Every project is simulated on Wokwi, BenchTwin, or Tinkercad, documented, and tracked in this repository.
 
 ![Author](https://img.shields.io/badge/Author-Tejas%20Bargat-blue)
-![Simulator](https://img.shields.io/badge/Simulator-Wokwi%20%7C%20Tinkercad-green)
+![Simulator](https://img.shields.io/badge/Simulator-Wokwi%20%7C%20BenchTwin%20%7C%20Tinkercad-green)
 <!-- AUTO-PROJECTS-BADGE:START -->![Projects](https://img.shields.io/badge/Projects-3%2F12-orange)<!-- AUTO-PROJECTS-BADGE:END -->
 
 ## Goal
@@ -105,7 +105,7 @@ ECE-Projects-Journey/
 Every project README follows the same structure: Aim, Components, System Architecture, Code, Working, Simulation, Output, Key Learnings, Limitations.
 
 ## Tools Used
-- Wokwi and Tinkercad Circuits (simulation)
+- Wokwi, BenchTwin, and Tinkercad Circuits (simulation)
 - Arduino IDE / PlatformIO syntax (code)
 - Git and GitHub via Termux on Android
 

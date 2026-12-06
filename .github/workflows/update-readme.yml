@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: false
 
 jobs:
   update-readme:
@@ -18,6 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python
@@ -25,12 +32,19 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Verify script exists
+        run: |
+          if [ ! -f .github/scripts/update_readme.py ]; then
+            echo "::error::.github/scripts/update_readme.py not found"
+            exit 1
+          fi
+
       - name: Update root README.md
         run: python .github/scripts/update_readme.py
 
       - name: Commit and push updated README.md
         run: |
-          if git diff --quiet README.md; then
+          if [ -z "$(git status --porcelain README.md)" ]; then
             echo "No changes to README.md"
             exit 0
           fi
@@ -38,4 +52,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "docs: auto-update root README.md [skip ci]"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
