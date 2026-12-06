@@ -82,8 +82,7 @@ ECE-Projects-Journey/
 │   ├── code.ino
 │   ├── diagram.json
 │   ├── README.md
-│   ├── wokwi-project.txt
-│   └── wokwi.toml
+│   └── wokwi-project.txt
 ├── 03-temperature-display/
 │   ├── wokwi/
 │   │   ├── code.ino
