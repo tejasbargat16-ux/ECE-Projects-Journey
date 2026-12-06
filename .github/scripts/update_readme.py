@@ -235,6 +235,17 @@ def replace_section(content: str, tag: str, new_body: str) -> str:
     raise ValueError(f"Missing markers {start_marker} / {end_marker} in README.md")
 
 
+PROJECTS_BADGE_RE = re.compile(
+    r"!\[Projects\]\(https://img\.shields\.io/badge/Projects-[^)]+\)"
+)
+
+
+def replace_projects_badge(content: str, badge_md: str) -> str:
+    if PROJECTS_BADGE_RE.search(content):
+        return PROJECTS_BADGE_RE.sub(lambda _: badge_md, content, count=1)
+    raise ValueError("Missing Projects badge in README.md")
+
+
 def main() -> None:
     discovered: dict[str, Path] = {}
     for entry in sorted(REPO_ROOT.iterdir()):
@@ -268,7 +279,7 @@ def main() -> None:
     tree_md = "\n```text\n" + "\n".join(tree_lines) + "\n```\n"
 
     content = ROOT_README.read_text(encoding="utf-8")
-    updated = replace_section(content, "AUTO-PROJECTS-BADGE", badge_md)
+    updated = replace_projects_badge(content, badge_md)
     updated = replace_section(updated, "AUTO-PROGRESS", progress_md)
     updated = replace_section(updated, "AUTO-TREE", tree_md)
 

@@ -2,9 +2,11 @@
 
 A hands-on journey through Electronics and Communication Engineering projects, from basic Arduino circuits to advanced IoT and embedded systems. Every project is simulated on Wokwi, BenchTwin, or Tinkercad, documented, and tracked in this repository.
 
+<!-- AUTO-BADGES:START -->
 ![Author](https://img.shields.io/badge/Author-Tejas%20Bargat-blue)
 ![Simulator](https://img.shields.io/badge/Simulator-Wokwi%20%7C%20BenchTwin%20%7C%20Tinkercad-green)
-<!-- AUTO-PROJECTS-BADGE:START -->![Projects](https://img.shields.io/badge/Projects-3%2F12-orange)<!-- AUTO-PROJECTS-BADGE:END -->
+![Projects](https://img.shields.io/badge/Projects-3%2F12-orange)
+<!-- AUTO-BADGES:END -->
 
 ## Goal
 Build a strong embedded systems and IoT portfolio, one project at a time, while learning the fundamentals properly. The target is internships in embedded systems, IoT, and electronics.
