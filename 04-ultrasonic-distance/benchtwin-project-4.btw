@@ -1,0 +1,84 @@
+%BTW 1
+;; BenchTwin project file. Open it in BenchTwin (benchtwin.com): Share / Import, or drag it onto the bench.
+;; Holds the circuit, the code and the 3D models. Units: millimetres and degrees.
+
+@PROJECT name="BenchTwin Project 4" app="3.81.0" saved="2026-12-07T13:34:31.425Z" bench="508x355.6" next=43
+@PART u38 uno x=-29 z=9 rot=0 label="Uno 1"
+  +set power="usb" lift=10.5
+@PART u39 hcsr04 x=141 z=-41 rot=0 label="Sonar 1"
+  +set distance=17 lift=12
+@PART u40 bb-half-plus x=63 z=36 rot=0 label="BB1"
+@PART u41 buzzer x=76 z=-13 rot=1 label="Buzzer 1"
+  +set lift=28
+@PART u43 lcd-1602-i2c-green x=186 z=36 rot=0 label="DS1"
+@WIRE from="u39|VCC" to="u38|5V"
+@WIRE from="u39|TRIG" to="u38|D9"
+@WIRE from="u38|D10" to="u39|ECHO"
+@WIRE from="u39|GND" to="u38|GND2"
+@WIRE from="u38|D8" to="u40|a8"
+@WIRE from="u38|GND" to="u40|d3"
+@WIRE from="u43|GND" to="u38|GND"
+@WIRE from="u43|VCC" to="u38|5V"
+@WIRE from="u43|SDA" to="u38|A4"
+@WIRE from="u43|SCL" to="u38|A5"
+@WIRE from="u41|+" to="u38|D3" color="#1565c0"
+@WIRE from="u41|−" to="u38|GND" color="#222"
+@CODE lang=arduino lines=57
+| #include <Wire.h>
+| #include <LiquidCrystal_I2C.h>
+| 
+| const int TRIG = 9;
+| const int ECHO = 10;
+| const int BUZZER = 8;
+| const float ALERT_CM = 20.0;     // is se kareeb = buzzer
+| 
+| LiquidCrystal_I2C lcd(0x27, 16, 2);
+| 
+| float readDistanceCm() {
+|   digitalWrite(TRIG, LOW);
+|   delayMicroseconds(2);
+|   digitalWrite(TRIG, HIGH);      // 10 us trigger pulse
+|   delayMicroseconds(10);
+|   digitalWrite(TRIG, LOW);
+| 
+|   long duration = pulseIn(ECHO, HIGH, 30000);  // timeout 30 ms (~5 m)
+|   if (duration == 0) return -1;                // no echo
+|   return duration * 0.0343 / 2.0;              // speed of sound 343 m/s
+| }
+| 
+| void setup() {
+|   pinMode(TRIG, OUTPUT);
+|   pinMode(ECHO, INPUT);
+|   pinMode(BUZZER, OUTPUT);
+|   Serial.begin(9600);
+|   lcd.init();
+|   lcd.backlight();
+|   lcd.setCursor(0, 0);
+|   lcd.print("Distance Meter");
+|   delay(1500);
+|   lcd.clear();
+| }
+| 
+| void loop() {
+|   float d = readDistanceCm();
+| 
+|   lcd.setCursor(0, 0);
+|   lcd.print("Distance:       ");
+|   lcd.setCursor(0, 1);
+| 
+|   if (d < 0 || d > 400) {
+|     lcd.print("Out of range    ");
+|     noTone(BUZZER);
+|     Serial.println("Out of range");
+|   } else {
+|     lcd.print(d, 1);
+|     lcd.print(" cm       ");
+|     Serial.print(d, 1);
+|     Serial.println(" cm");
+| 
+|     if (d < ALERT_CM) tone(BUZZER, 1000);
+|     else noTone(BUZZER);
+|   }
+|   delay(200);
+| }
+@END parts=5 wires=12 crc32=77414586
