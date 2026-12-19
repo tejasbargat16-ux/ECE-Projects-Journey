@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Tejas Bargat",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 75.8,
+      "left": 216.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot1",
+      "top": -71.8,
+      "left": -250.6,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 170,
+      "left": -218,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -156.8,
+      "left": 380,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "pot1:VCC", "uno:5V", "red", [ "h-53", "v76.8", "h632.8" ] ],
+    [ "pot1:SIG", "uno:A0", "green", [ "h-9.6", "v75.8", "h382.2" ] ],
+    [ "pot1:GND", "uno:GND.1", "black", [ "h43.6", "v308.8" ] ],
+    [ "servo1:V+", "uno:5V", "red", [ "v117", "h304.5" ] ],
+    [ "servo1:PWM", "uno:9", "orange", [ "h31.6", "v75.8", "h187.2" ] ],
+    [ "servo1:GND", "uno:GND.2", "black", [ "v97.8", "h304.5" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "lcd1:GND", "uno:GND.3", "black", [ "h0" ] ],
+    [ "lcd1:SDA", "uno:A4", "green", [ "h0" ] ],
+    [ "lcd1:SCL", "uno:A5", "purple", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}

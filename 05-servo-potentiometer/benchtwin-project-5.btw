@@ -1,0 +1,74 @@
+%BTW 1
+;; BenchTwin project file. Open it in BenchTwin (benchtwin.com): Share / Import, or drag it onto the bench.
+;; Holds the circuit, the code and the 3D models. Units: millimetres and degrees.
+
+@PROJECT name="BenchTwin Project 5" app="3.81.06" saved="2026-12-19T15:35:45.539Z" bench="508x355.6" next=49
+@PART u44 uno x=-78 z=58 rot=0 label="Uno 1"
+  +set power="usb"
+@PART u46 pot x=58 z=-8 rot=0 label="Pot 1" sku="pot-9mm-lin-10k"
+  +set pos=0
+@PART u47 bb-half-plus x=44 z=58 rot=0 label="BB1"
+  +set lift=-2.5
+@PART u48 lcd-1602-i2c-green x=-75 z=-26 rot=2 label="DS1"
+@PART u49 servo x=8 z=-33 rot=0 label="Servo 1" sku="servo-ds3218"
+@WIRE from="u46|GND" to="u47|a17"
+@WIRE from="u46|OUT" to="u47|f19"
+@WIRE from="u46|VCC" to="u47|f23"
+@WIRE from="u48|GND" to="u47|f9"
+@WIRE from="u48|VCC" to="u47|f7"
+@WIRE from="u48|SDA" to="u47|f6"
+@WIRE from="u48|SCL" to="u47|f5"
+@WIRE from="u47|b17" to="u44|GND"
+@WIRE from="u47|g19" to="u44|A0"
+@WIRE from="u47|g23" to="u44|5V"
+@WIRE from="u47|g5" to="u44|A5"
+@WIRE from="u44|A4" to="u47|g6"
+@WIRE from="u47|g9" to="u44|GND"
+@WIRE from="u47|g7" to="u44|5V"
+@WIRE from="u49|SIG" to="u44|D9"
+@WIRE from="u49|VCC" to="u44|5V"
+@WIRE from="u49|GND" to="u44|GND"
+@CODE lang=arduino lines=42
+| #include <Servo.h>
+| #include <Wire.h>
+| #include <LiquidCrystal_I2C.h>
+| 
+| const int POT_PIN   = A0;
+| const int SERVO_PIN = 9;
+| 
+| Servo myServo;
+| LiquidCrystal_I2C lcd(0x27, 16, 2);
+| 
+| int lastAngle = -1;
+| 
+| void setup() {
+|   myServo.attach(SERVO_PIN);
+|   Serial.begin(9600);
+|   lcd.init();
+|   lcd.backlight();
+|   lcd.setCursor(0, 0);
+|   lcd.print("Servo Control");
+| }
+| 
+| void loop() {
+|   int raw   = analogRead(POT_PIN);          // 0 - 1023
+|   int angle = map(raw, 0, 1023, 0, 180);    // 0 - 180 degrees
+| 
+|   if (abs(angle - lastAngle) >= 1) {        // sirf badalne par update
+|     myServo.write(angle);
+|     lastAngle = angle;
+| 
+|     lcd.setCursor(0, 1);
+|     lcd.print("Angle: ");
+|     lcd.print(angle);
+|     lcd.print((char)223);
+|     lcd.print("   ");
+| 
+|     Serial.print("ADC: ");
+|     Serial.print(raw);
+|     Serial.print("  Angle: ");
+|     Serial.println(angle);
+|   }
+|   delay(15);   // servo ko move karne ka time
+| }
+@END parts=5 wires=17 crc32=4BE8875E
